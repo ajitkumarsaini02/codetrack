@@ -3,7 +3,7 @@ const StatCard = ({
   value,
   subtitle,
   icon: Icon,
-  color = "#739775",
+  color = "#48BFE3",
   badge = null,
   progress = null,
   className = "",

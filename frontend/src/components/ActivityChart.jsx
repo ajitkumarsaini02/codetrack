@@ -13,14 +13,14 @@ const ActivityChart = ({ data }) => {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
-  // Forest Green, Warm Cream & Terracotta Tokens
-  const accentColor = isLight ? "#315B40" : "#739775";
-  const terracottaColor = isLight ? "#B95F45" : "#D47E62";
-  const gridColor = isLight ? "#DED5C4" : "#354638";
-  const textColor = isLight ? "#626C5F" : "#B5BEAE";
-  const cardBg = isLight ? "#FFFCF5" : "#1D2A20";
-  const borderColor = isLight ? "#DED5C4" : "#354638";
-  const headingColor = isLight ? "#24352A" : "#F4F0E5";
+  // Royal Violet, Indigo Bloom, Sky Surge & Aquamarine Tokens
+  const accentColor = isLight ? "#6930C3" : "#48BFE3";
+  const terracottaColor = isLight ? "#7400B8" : "#72EFDD";
+  const gridColor = isLight ? "#D6E0F0" : "#2C2E4F";
+  const textColor = isLight ? "#4B5578" : "#A9B2CE";
+  const cardBg = isLight ? "#FFFFFF" : "#151627";
+  const borderColor = isLight ? "#D6E0F0" : "#2C2E4F";
+  const headingColor = isLight ? "#131629" : "#F3F5FC";
 
   const chartData =
     data && data.length > 0

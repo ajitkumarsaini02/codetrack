@@ -29,7 +29,7 @@ const PlatformCard = ({
   details = {},
   syncStatus,
   syncError,
-  color = "#739775",
+  color = "#48BFE3",
   profileUrl,
   onDelete,
   onSync,

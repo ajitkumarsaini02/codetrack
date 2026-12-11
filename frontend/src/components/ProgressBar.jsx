@@ -2,7 +2,7 @@ const ProgressBar = ({
   label = "Daily Goal",
   value = 0,
   max = 5,
-  color = "#739775",
+  color = "#48BFE3",
 }) => {
   const percentage =
     max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;

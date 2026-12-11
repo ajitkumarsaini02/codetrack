@@ -213,7 +213,7 @@ const Dashboard = () => {
         ? "Synced across linked profiles"
         : `${trackedProblems} personal problems tracked`,
       icon: Code2,
-      color: "#739775",
+      color: "#48BFE3",
       badge: "All Platforms",
       className: "stat-card-hero",
     },
@@ -223,7 +223,7 @@ const Dashboard = () => {
       value: highestRating > 0 ? highestRating : "—",
       subtitle: "Peak contest rating",
       icon: Trophy,
-      color: "#D47E62",
+      color: "#6930C3",
       badge: highestRating > 0 ? "Peak" : null,
     },
     {
@@ -232,7 +232,7 @@ const Dashboard = () => {
       value: curatedSheetSolved,
       subtitle: `${totalSheetProblems.toLocaleString()} curated catalog`,
       icon: Flame,
-      color: "#E3B56C",
+      color: "#5390D9",
       progress:
         totalSheetProblems > 0
           ? (curatedSheetSolved / totalSheetProblems) * 100
@@ -251,7 +251,7 @@ const Dashboard = () => {
           ? "Goal completed today! 🎉"
           : `${Math.max(0, dailyGoal - todaySolved)} problems left today`,
       icon: Target,
-      color: "#8BBF91",
+      color: "#64DFDF",
       progress: dailyGoal > 0 ? (todaySolved / dailyGoal) * 100 : 0,
       badge:
         todaySolved >= dailyGoal
@@ -413,19 +413,19 @@ const Dashboard = () => {
               label="Easy Problems"
               value={easyCount}
               max={easyTarget}
-              color="#8BBF91"
+              color="#72EFDD"
             />
             <ProgressBar
               label="Medium Problems"
               value={mediumCount}
               max={mediumTarget}
-              color="#E3B56C"
+              color="#4EA8DE"
             />
             <ProgressBar
               label="Hard Problems"
               value={hardCount}
               max={hardTarget}
-              color="#D47E62"
+              color="#6930C3"
             />
           </div>
 
