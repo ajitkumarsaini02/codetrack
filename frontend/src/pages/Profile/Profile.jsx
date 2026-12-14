@@ -54,9 +54,9 @@ const Profile = () => {
       </section>
 
       <section className="stats-grid">
-        <StatCard title="Problems Solved" value={totalSolved} subtitle="Across practice sessions & platforms" icon={Code2} color="#48BFE3" />
-        <StatCard title="Contest Rating" value={peakRating > 0 ? peakRating : "—"} subtitle="Peak rating" icon={Trophy} color="#6930C3" />
-        <StatCard title="Current Streak" value={`${dashboard?.activity?.length ? Math.min(dashboard.activity.length, 7) : 0} Days`} subtitle="Consistency count" icon={Flame} color="#64DFDF" />
+        <StatCard title="Problems Solved" value={totalSolved} subtitle="Across practice sessions & platforms" icon={Code2} color="#09A1A1" />
+        <StatCard title="Contest Rating" value={peakRating > 0 ? peakRating : "—"} subtitle="Peak rating" icon={Trophy} color="#D396A6" />
+        <StatCard title="Current Streak" value={`${dashboard?.activity?.length ? Math.min(dashboard.activity.length, 7) : 0} Days`} subtitle="Consistency count" icon={Flame} color="#F6C992" />
       </section>
 
       <ConnectedAccountsList platforms={platforms} dashboard={dashboard} githubProfile={githubProfile} githubUrl={githubUrl} />

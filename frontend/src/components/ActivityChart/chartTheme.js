@@ -2,13 +2,13 @@ export const getActivityChartTheme = (theme) => {
   const isLight = theme === "light";
   return {
     isLight,
-    accentColor: isLight ? "#6930C3" : "#48BFE3",
-    terracottaColor: isLight ? "#7400B8" : "#72EFDD",
-    gridColor: isLight ? "#D6E0F0" : "#2C2E4F",
-    textColor: isLight ? "#4B5578" : "#A9B2CE",
-    cardBg: isLight ? "#FFFFFF" : "#151627",
-    borderColor: isLight ? "#D6E0F0" : "#2C2E4F",
-    headingColor: isLight ? "#131629" : "#F3F5FC",
+    accentColor: isLight ? "#09A1A1" : "#F6C992",
+    terracottaColor: isLight ? "#30525C" : "#D396A6",
+    gridColor: isLight ? "#DFD3C3" : "#2F4852",
+    textColor: isLight ? "#5484A4" : "#ACC0D3",
+    cardBg: isLight ? "#FFFFFF" : "#19272D",
+    borderColor: isLight ? "#DFD3C3" : "#2F4852",
+    headingColor: isLight ? "#1F353C" : "#F7F3EE",
   };
 };
 

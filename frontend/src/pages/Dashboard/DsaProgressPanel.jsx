@@ -29,9 +29,9 @@ const DsaProgressPanel = ({ difficulty, curatedSheetSolved, totalSheetProblems }
       </div>
 
       <div className="progress-list">
-        <ProgressBar label="Easy Problems" value={easyCount} max={easyTarget} color="#72EFDD" />
-        <ProgressBar label="Medium Problems" value={mediumCount} max={mediumTarget} color="#4EA8DE" />
-        <ProgressBar label="Hard Problems" value={hardCount} max={hardTarget} color="#6930C3" />
+        <ProgressBar label="Easy Problems" value={easyCount} max={easyTarget} color="#09A1A1" />
+        <ProgressBar label="Medium Problems" value={mediumCount} max={mediumTarget} color="#F6C992" />
+        <ProgressBar label="Hard Problems" value={hardCount} max={hardTarget} color="#D396A6" />
       </div>
 
       <div className="dsa-sheet-tracker-footer">

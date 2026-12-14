@@ -9,18 +9,18 @@
   position: relative;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 12% 18%, rgba(116, 0, 184, 0.24) 0%, transparent 42%),
-    radial-gradient(circle at 65% 75%, rgba(72, 191, 227, 0.16) 0%, transparent 45%),
-    linear-gradient(145deg, #090914 0%, #101125 55%, #0C1526 100%);
+    radial-gradient(circle at 12% 18%, rgba(9, 161, 161, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 65% 75%, rgba(246, 201, 146, 0.14) 0%, transparent 45%),
+    linear-gradient(145deg, #0D1418 0%, #162228 55%, #121E24 100%);
   color: var(--text-primary);
   transition: background 0.25s ease, color 0.25s ease;
 }
 
 [data-theme="light"] .auth-page-shell {
   background:
-    radial-gradient(circle at 12% 18%, rgba(105, 48, 195, 0.11) 0%, transparent 44%),
-    radial-gradient(circle at 68% 78%, rgba(72, 191, 227, 0.14) 0%, transparent 46%),
-    linear-gradient(145deg, #F4F7FC 0%, #EBF1FA 55%, #E6EFFA 100%);
+    radial-gradient(circle at 12% 18%, rgba(246, 201, 146, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 68% 78%, rgba(172, 192, 211, 0.25) 0%, transparent 46%),
+    linear-gradient(145deg, #FBF7F2 0%, #F5EFE6 55%, #EFE7DC 100%);
 }
 
 /* Decorative subtle wave curve */
@@ -32,13 +32,13 @@
   width: 560px;
   height: 560px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(105, 48, 195, 0.16) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(211, 150, 166, 0.14) 0%, transparent 65%);
   pointer-events: none;
   z-index: 0;
 }
 
 [data-theme="light"] .auth-page-shell::before {
-  background: radial-gradient(circle, rgba(78, 168, 222, 0.16) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(9, 161, 161, 0.12) 0%, transparent 65%);
 }
 
 /* --------------------------------------------------------------------------

@@ -11,8 +11,8 @@ const Logo = ({ size = 28, className = "", variant = "badge" }) => {
     >
       <defs>
         <linearGradient id="ct-logo-terracotta" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#6930C3" />
-          <stop offset="100%" stopColor="#48BFE3" />
+          <stop offset="0%" stopColor="#09A1A1" />
+          <stop offset="100%" stopColor="#F6C992" />
         </linearGradient>
         <radialGradient id="ct-logo-glow" cx="50%" cy="30%" r="65%">
           <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.25" />
@@ -65,7 +65,7 @@ const Logo = ({ size = 28, className = "", variant = "badge" }) => {
       />
 
       {/* Summit Milestone Track Node */}
-      <circle cx="58" cy="27" r="4.5" fill="#72EFDD" />
+      <circle cx="58" cy="27" r="4.5" fill="#D396A6" />
       <circle
         cx="58"
         cy="27"

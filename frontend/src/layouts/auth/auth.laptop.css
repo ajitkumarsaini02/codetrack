@@ -24,11 +24,11 @@
 
 .auth-laptop-bezel {
   width: 100%;
-  background: #0F1020;
-  border: 2px solid #2C2E4F;
+  background: #121C21;
+  border: 2px solid #2F4852;
   border-radius: 14px 14px 4px 4px;
   overflow: hidden;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
 }
 
 .auth-laptop-topbar {
@@ -36,9 +36,9 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.45rem 0.75rem;
-  background: #141529;
-  border-bottom: 1px solid #262846;
-  color: #F3F5FC;
+  background: #17242A;
+  border-bottom: 1px solid #2A4049;
+  color: #F7F3EE;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -46,16 +46,16 @@
 .auth-laptop-body { display: grid; grid-template-columns: 92px 1fr; min-height: 170px; }
 
 .auth-laptop-sidebar {
-  background: #121325;
-  border-right: 1px solid #262846;
+  background: #142026;
+  border-right: 1px solid #2A4049;
   padding: 0.55rem 0.45rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.auth-mini-nav { font-size: 0.62rem; color: #8794B5; padding: 0.28rem 0.45rem; border-radius: 5px; }
-.auth-mini-nav.active { background: rgba(72, 191, 227, 0.16); color: #72EFDD; font-weight: 600; }
+.auth-mini-nav { font-size: 0.62rem; color: #8BA4B4; padding: 0.28rem 0.45rem; border-radius: 5px; }
+.auth-mini-nav.active { background: rgba(9, 161, 161, 0.2); color: #F6C992; font-weight: 600; }
 
 .auth-laptop-main { padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; color: #F3F5FC; }
 .auth-laptop-greet strong { display: block; font-size: 0.82rem; font-weight: 700; }
@@ -73,9 +73,9 @@
 
 .auth-laptop-progress { display: flex; flex-direction: column; gap: 0.3rem; }
 .auth-laptop-progress-head { display: flex; justify-content: space-between; font-size: 0.66rem; color: #A9B2CE; }
-.auth-laptop-progress-head strong { color: #72EFDD; }
+.auth-laptop-progress-head strong { color: #F6C992; }
 .auth-laptop-track { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
-.auth-laptop-fill { width: 72%; height: 100%; background: linear-gradient(90deg, #6930C3, #48BFE3, #72EFDD); border-radius: 999px; }
+.auth-laptop-fill { width: 72%; height: 100%; background: linear-gradient(90deg, #09A1A1, #F6C992, #D396A6); border-radius: 999px; }
 .auth-laptop-quote { font-size: 0.62rem; color: #8794B5; text-align: center; margin: 0.15rem 0 0; }
 
 .auth-laptop-base {

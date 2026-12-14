@@ -26,13 +26,13 @@
 
 .auth-hero-highlight {
   display: block;
-  background: linear-gradient(135deg, var(--sky-surge) 0%, var(--aquamarine) 100%);
+  background: linear-gradient(135deg, var(--seashell-peach) 0%, var(--lagoon-teal) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 [data-theme="light"] .auth-hero-highlight {
-  background: linear-gradient(135deg, var(--royal-violet) 0%, var(--fresh-sky) 100%);
+  background: linear-gradient(135deg, var(--deep-slate-teal) 0%, var(--lagoon-teal) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

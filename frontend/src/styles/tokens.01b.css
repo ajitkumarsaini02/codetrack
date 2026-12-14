@@ -6,16 +6,16 @@
   --bg-card: var(--card);
   --bg-surface: var(--card);
   --bg-surface-elevated: var(--surface-elevated);
-  --bg-surface-hover: #242642;
+  --bg-surface-hover: #283E47;
   --bg-input: var(--sidebar);
 
-  --border-muted: #22243F;
-  --border-subtle: #262846;
+  --border-muted: #24373F;
+  --border-subtle: #2A4049;
   --border-focus: var(--accent);
 
-  --accent-hover: #64DFDF;
-  --accent-border: rgba(72, 191, 227, 0.32);
-  --accent-glow: rgba(72, 191, 227, 0.18);
+  --accent-hover: #F9D8AE;
+  --accent-border: rgba(246, 201, 146, 0.32);
+  --accent-glow: rgba(246, 201, 146, 0.18);
 
   /* Platform Identity Colors */
   --plat-leetcode: #F59E0B;

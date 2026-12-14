@@ -13,16 +13,16 @@
 }
 
 .gradient-highlight {
-  color: var(--sky-surge);
+  color: var(--seashell-peach);
   display: inline-block;
-  background: linear-gradient(135deg, var(--sky-surge) 0%, var(--aquamarine) 100%);
+  background: linear-gradient(135deg, var(--seashell-peach) 0%, var(--lagoon-teal) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 [data-theme="light"] .gradient-highlight {
-  color: var(--royal-violet);
-  background: linear-gradient(135deg, var(--royal-violet) 0%, var(--fresh-sky) 100%);
+  color: var(--deep-slate-teal);
+  background: linear-gradient(135deg, var(--deep-slate-teal) 0%, var(--lagoon-teal) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

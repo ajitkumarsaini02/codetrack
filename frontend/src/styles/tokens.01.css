@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CodeTrack — Royal Violet, Indigo Bloom, Sky Surge & Aquamarine Design System
+   CodeTrack — Seashell Garnet Afternoon Design System
    ========================================================================== */
 
 :root,
@@ -10,57 +10,54 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Core Brand Palette */
-  --royal-violet: #7400b8ff;
-  --indigo-bloom: #6930c3ff;
-  --slate-blue: #5e60ceff;
-  --cloudy-sky: #5390d9ff;
-  --fresh-sky: #4ea8deff;
-  --sky-surge: #48bfe3ff;
-  --sky-blue-light: #56cfe1ff;
-  --pearl-aqua: #64dfdfff;
-  --turquoise: #72efddff;
-  --aquamarine: #80ffdbff;
+  /* Core Brand Palette (Seashell Garnet Afternoon) */
+  --seashell-peach: #F6C992;
+  --deep-slate-teal: #30525C;
+  --garnet-coral: #F25F78;
+  --mist-blue: #ACC0D3;
+  --dusty-rose: #D396A6;
+  --lagoon-teal: #09A1A1;
+  --steel-blue: #5484A4;
 
   /* Dark Mode Surfaces & Typography */
-  --background: #0B0B14;
-  --sidebar: #10101D;
-  --navbar: #10101D;
-  --card: #151627;
-  --surface-elevated: #1D1F36;
-  --border: #2C2E4F;
+  --background: #0F171B;
+  --sidebar: #141F24;
+  --navbar: #141F24;
+  --card: #19272D;
+  --surface-elevated: #21343C;
+  --border: #2F4852;
 
-  --text-primary: #F3F5FC;
-  --text-secondary: #A9B2CE;
-  --text-muted: #7A84A3;
-  --text-inverse: #0B0B14;
+  --text-primary: #F7F3EE;
+  --text-secondary: #ACC0D3;
+  --text-muted: #7B95A6;
+  --text-inverse: #0F171B;
 
-  --primary: #6930C3;
-  --primary-hover: #7400B8;
-  --accent: #48BFE3;
-  --accent-subtle: rgba(72, 191, 227, 0.14);
+  --primary: #09A1A1;
+  --primary-hover: #0CB6B6;
+  --accent: #F6C992;
+  --accent-subtle: rgba(246, 201, 146, 0.14);
 
-  --terracotta: #72EFDD;
-  --terracotta-hover: #80FFDB;
-  --terracotta-subtle: rgba(114, 239, 221, 0.14);
-  --terracotta-border: rgba(114, 239, 221, 0.3);
-  --cream: #E6ECF8;
+  --terracotta: #D396A6;
+  --terracotta-hover: #DFADB9;
+  --terracotta-subtle: rgba(211, 150, 166, 0.14);
+  --terracotta-border: rgba(211, 150, 166, 0.3);
+  --cream: #F7F3EE;
 
-  --success: #72EFDD;
-  --success-subtle: rgba(114, 239, 221, 0.13);
-  --success-border: rgba(114, 239, 221, 0.3);
+  --success: #2CC4C4;
+  --success-subtle: rgba(44, 196, 196, 0.14);
+  --success-border: rgba(44, 196, 196, 0.3);
 
-  --warning: #F59E0B;
-  --warning-subtle: rgba(245, 158, 11, 0.14);
-  --warning-border: rgba(245, 158, 11, 0.3);
+  --warning: #F6C992;
+  --warning-subtle: rgba(246, 201, 146, 0.14);
+  --warning-border: rgba(246, 201, 146, 0.3);
 
-  --error: #F87171;
-  --error-subtle: rgba(248, 113, 113, 0.14);
-  --error-border: rgba(248, 113, 113, 0.3);
+  --error: #F25F78;
+  --error-subtle: rgba(242, 95, 120, 0.14);
+  --error-border: rgba(242, 95, 120, 0.3);
 
-  --info: #4EA8DE;
-  --info-subtle: rgba(78, 168, 222, 0.14);
-  --info-border: rgba(78, 168, 222, 0.3);
+  --info: #5484A4;
+  --info-subtle: rgba(84, 132, 164, 0.16);
+  --info-border: rgba(84, 132, 164, 0.32);
 
-  --focus-ring: #56CFE1;
+  --focus-ring: #F6C992;
 }
