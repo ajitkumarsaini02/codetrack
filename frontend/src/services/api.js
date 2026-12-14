@@ -13,8 +13,20 @@ export const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 15000,
+  timeout: 45000,
 });
+
+// Background server warm-up ping (wakes sleeping Render instances before user submits forms)
+let lastWarmUpAt = 0;
+export const warmUpServer = () => {
+  const now = Date.now();
+  if (now - lastWarmUpAt < 60000) return;
+  lastWarmUpAt = now;
+
+  api.get("/health", { timeout: 45000 }).catch(() => {
+    // Ignore errors; warm-up is best-effort
+  });
+};
 
 // Request interceptor to attach JWT token
 api.interceptors.request.use(
@@ -28,15 +40,39 @@ api.interceptors.request.use(
   (error) => Promise.reject(error),
 );
 
-// Response interceptor for consistent error messaging
+// Response interceptor with automatic cold-start retry and clean error messages
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
+    const config = error.config;
+    const isTimeoutOrNetwork =
+      error.code === "ECONNABORTED" ||
+      error.message?.toLowerCase().includes("timeout") ||
+      !error.response;
+
+    const method = (config?.method || "get").toLowerCase();
+    const isRetryable =
+      method === "get" ||
+      config?.url?.includes("/auth/login") ||
+      config?.url?.includes("/auth/register");
+
+    if (isTimeoutOrNetwork && config && isRetryable && !config._retried) {
+      config._retried = true;
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      return api(config);
+    }
+
     if (error.response?.status === 401) {
       // Clear token if expired or invalid
       localStorage.removeItem("codetrack_token");
       localStorage.removeItem("codetrack_user");
     }
+
+    if (isTimeoutOrNetwork) {
+      error.message =
+        "Server is waking up or unreachable right now. Please try again in a few seconds.";
+    }
+
     return Promise.reject(error);
   },
 );

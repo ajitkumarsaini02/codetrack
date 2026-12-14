@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { warmUpServer } from "../services/api";
 import Button from "../components/Button";
 import { UserPlus, AlertCircle, ArrowRight } from "lucide-react";
 
@@ -14,9 +15,15 @@ const Register = () => {
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slowHint, setSlowHint] = useState(false);
 
   const { register } = useAuth();
   const navigate = useNavigate();
+
+  // Pre-warm backend while user fills out registration form
+  useEffect(() => {
+    warmUpServer();
+  }, []);
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -40,6 +47,8 @@ const Register = () => {
     }
 
     setLoading(true);
+    setSlowHint(false);
+    const slowTimer = setTimeout(() => setSlowHint(true), 3500);
 
     try {
       await register({
@@ -56,6 +65,8 @@ const Register = () => {
           "Registration failed. Please check the form and try again.",
       );
     } finally {
+      clearTimeout(slowTimer);
+      setSlowHint(false);
       setLoading(false);
     }
   };
@@ -148,13 +159,26 @@ const Register = () => {
 
         <Button type="submit" className="auth-submit-btn" disabled={loading}>
           {loading ? (
-            "Creating account..."
+            slowHint ? "Waking up server..." : "Creating account..."
           ) : (
             <>
               <UserPlus size={18} /> Create Account
             </>
           )}
         </Button>
+
+        {loading && slowHint && (
+          <p
+            style={{
+              fontSize: "0.8rem",
+              color: "var(--text-secondary)",
+              textAlign: "center",
+              margin: "0.25rem 0 0",
+            }}
+          >
+            Server is waking up from sleep. This usually takes a few seconds...
+          </p>
+        )}
       </form>
 
       <div className="auth-card-footer">

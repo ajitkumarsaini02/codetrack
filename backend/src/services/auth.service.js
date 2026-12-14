@@ -31,7 +31,9 @@ const register = async ({ name, username, email, password }) => {
 
   const existing = await User.findOne({
     $or: [{ email: email.toLowerCase() }, { username: username.toLowerCase() }],
-  });
+  })
+    .select("_id")
+    .lean();
 
   if (existing) {
     const error = new Error("Email or username is already registered");
@@ -68,7 +70,9 @@ const login = async ({ email, password }) => {
 
   const user = await User.findOne({
     email: email.toLowerCase(),
-  }).select("+password");
+  })
+    .select("+password name username email")
+    .lean();
 
   if (!user || !(await bcrypt.compare(password, user.password))) {
     const error = new Error("Invalid email or password");

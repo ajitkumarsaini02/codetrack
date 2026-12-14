@@ -1,41 +1,47 @@
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { useAuth } from "./hooks/useAuth";
+import { warmUpServer } from "./services/api";
 
 import MainLayout from "./layouts/MainLayout";
 import BlankLayout from "./layouts/BlankLayout";
 import AuthLayout from "./layouts/AuthLayout";
 
-import Landing from "./pages/Landing";
-import Dashboard from "./pages/Dashboard";
-import Sheets from "./pages/Sheets";
-import Problems from "./pages/Problems";
-import Leaderboard from "./pages/Leaderboard";
-import Profile from "./pages/Profile";
-import Settings from "./pages/Settings";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import NotFound from "./pages/NotFound";
+// Route-level code splitting for faster initial load
+const Landing = lazy(() => import("./pages/Landing"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Sheets = lazy(() => import("./pages/Sheets"));
+const Problems = lazy(() => import("./pages/Problems"));
+const Leaderboard = lazy(() => import("./pages/Leaderboard"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+const PageLoader = ({ text = "Loading..." }) => (
+  <div
+    className="loading-state"
+    style={{
+      minHeight: "60vh",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      color: "var(--text-secondary)",
+    }}
+  >
+    <p>{text}</p>
+  </div>
+);
 
 // Root Route: Show Landing for guests; redirect to Dashboard for authenticated users
 const RootRoute = () => {
   const { isAuthenticated, loading } = useAuth();
 
   if (loading) {
-    return (
-      <div
-        className="blank-layout loading-state"
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <p style={{ color: "var(--text-secondary)" }}>Loading CodeTrack...</p>
-      </div>
-    );
+    return <PageLoader text="Loading CodeTrack..." />;
   }
 
   return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Landing />;
@@ -47,14 +53,7 @@ const ProtectedDashboard = () => {
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div
-        className="panel loading-state"
-        style={{ padding: "4rem 2rem", textAlign: "center" }}
-      >
-        <p>Loading your dashboard...</p>
-      </div>
-    );
+    return <PageLoader text="Loading your dashboard..." />;
   }
 
   if (!isAuthenticated) {
@@ -65,35 +64,42 @@ const ProtectedDashboard = () => {
 };
 
 const App = () => {
+  // Pre-warm backend on app boot so sleeping Render servers wake up early
+  useEffect(() => {
+    warmUpServer();
+  }, []);
+
   return (
     <AuthProvider>
       <ThemeProvider>
-        <Routes>
-          {/* Public Root & Dedicated Landing Routes */}
-          <Route path="/" element={<RootRoute />} />
-          <Route path="/landing" element={<Landing />} />
+        <Suspense fallback={<PageLoader text="Loading CodeTrack..." />}>
+          <Routes>
+            {/* Public Root & Dedicated Landing Routes */}
+            <Route path="/" element={<RootRoute />} />
+            <Route path="/landing" element={<Landing />} />
 
-          {/* Auth routes */}
-          <Route element={<AuthLayout />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-          </Route>
+            {/* Auth routes */}
+            <Route element={<AuthLayout />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+            </Route>
 
-          {/* Application routes */}
-          <Route element={<MainLayout />}>
-            <Route path="/dashboard" element={<ProtectedDashboard />} />
-            <Route path="/sheets" element={<Sheets />} />
-            <Route path="/problems" element={<Problems />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/settings" element={<Settings />} />
-          </Route>
+            {/* Application routes */}
+            <Route element={<MainLayout />}>
+              <Route path="/dashboard" element={<ProtectedDashboard />} />
+              <Route path="/sheets" element={<Sheets />} />
+              <Route path="/problems" element={<Problems />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/settings" element={<Settings />} />
+            </Route>
 
-          {/* 404 fallback */}
-          <Route element={<BlankLayout />}>
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
+            {/* 404 fallback */}
+            <Route element={<BlankLayout />}>
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </Suspense>
       </ThemeProvider>
     </AuthProvider>
   );
