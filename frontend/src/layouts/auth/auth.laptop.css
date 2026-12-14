@@ -9,12 +9,12 @@
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.75rem 0.65rem;
+  padding: 0.55rem 0.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.35rem;
+  gap: 0.22rem;
 }
 
 .auth-feat-card h4 { font-size: 0.76rem; font-weight: 700; color: var(--text-primary); margin: 0; }
@@ -43,7 +43,7 @@
   font-weight: 700;
 }
 
-.auth-laptop-body { display: grid; grid-template-columns: 92px 1fr; min-height: 170px; }
+.auth-laptop-body { display: grid; grid-template-columns: 92px 1fr; min-height: 132px; }
 
 .auth-laptop-sidebar {
   background: #142026;
@@ -57,7 +57,7 @@
 .auth-mini-nav { font-size: 0.62rem; color: #8BA4B4; padding: 0.28rem 0.45rem; border-radius: 5px; }
 .auth-mini-nav.active { background: rgba(9, 161, 161, 0.2); color: #F6C992; font-weight: 600; }
 
-.auth-laptop-main { padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; color: #F3F5FC; }
+.auth-laptop-main { padding: 0.55rem 0.75rem; display: flex; flex-direction: column; gap: 0.42rem; color: #F3F5FC; }
 .auth-laptop-greet strong { display: block; font-size: 0.82rem; font-weight: 700; }
 .auth-laptop-greet span { font-size: 0.64rem; color: #93A0C2; }
 

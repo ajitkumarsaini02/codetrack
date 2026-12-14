@@ -16,6 +16,13 @@
   transition: background 0.25s ease, color 0.25s ease;
 }
 
+@media (min-width: 1121px) and (min-height: 680px) {
+  .auth-page-shell {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
 [data-theme="light"] .auth-page-shell {
   background:
     radial-gradient(circle at 12% 18%, rgba(246, 201, 146, 0.28) 0%, transparent 44%),
@@ -50,7 +57,7 @@
   max-width: 1320px;
   width: 100%;
   margin: 0 auto;
-  padding: 1.15rem 2rem 0.5rem;
+  padding: 0.7rem 2rem 0.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
