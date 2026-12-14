@@ -1,0 +1,79 @@
+
+.problem-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.problem-table tbody tr:hover {
+  background-color: var(--bg-surface-elevated);
+}
+
+.problem-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-empty-cell {
+  text-align: center;
+  padding: 36px 14px !important;
+  color: var(--text-muted);
+}
+
+.problem-title {
+  font-weight: 500;
+}
+
+.problem-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+}
+
+.problem-link:hover {
+  color: var(--accent);
+}
+
+.problem-topic-text {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+/* Platform Pills */
+.table-platform-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.table-platform-pill.leetcode {
+  color: var(--plat-leetcode);
+  background: var(--plat-leetcode-subtle);
+  border-color: var(--plat-leetcode-border);
+}
+
+.table-platform-pill.codeforces {
+  color: var(--plat-codeforces);
+  background: var(--plat-codeforces-subtle);
+  border-color: var(--plat-codeforces-border);
+}
+
+.table-platform-pill.codechef {
+  color: var(--plat-codechef);
+  background: var(--plat-codechef-subtle);
+  border-color: var(--plat-codechef-border);
+}
+
+.table-platform-pill.gfg {
+  color: var(--plat-gfg);
+  background: var(--plat-gfg-subtle);
+  border-color: var(--plat-gfg-border);
+}
+
+.table-platform-pill.github {
+  color: var(--text-secondary);
+  background: var(--bg-surface-elevated);
+  border-color: var(--border);
+}

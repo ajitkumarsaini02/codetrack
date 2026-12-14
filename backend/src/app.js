@@ -70,17 +70,17 @@ app.use((req, res, next) => {
 });
 
 // API routes
-app.use("/api/auth", require("./routes/auth.routes"));
-app.use("/api/dashboard", require("./routes/dashboard.routes"));
-app.use("/api/problems", require("./routes/problem.routes"));
-app.use("/api/platforms", require("./routes/platform.routes"));
-app.use("/api/analytics", require("./routes/analytics.routes"));
-app.use("/api/leaderboard", require("./routes/leaderboard.routes"));
-app.use("/api/profile", require("./routes/profile.routes"));
-app.use("/api/revisions", require("./routes/revision.routes"));
-app.use("/api/friends", require("./routes/friendship.routes"));
-app.use("/api/settings", require("./routes/settings.routes"));
-app.use("/api/sheets", require("./routes/sheet.routes"));
+app.use("/api/auth", require("./modules/auth/auth.routes"));
+app.use("/api/dashboard", require("./modules/dashboard/dashboard.routes"));
+app.use("/api/problems", require("./modules/problems/problem.routes"));
+app.use("/api/platforms", require("./modules/platforms/platform.routes"));
+app.use("/api/analytics", require("./modules/analytics/analytics.routes"));
+app.use("/api/leaderboard", require("./modules/leaderboard/leaderboard.routes"));
+app.use("/api/profile", require("./modules/profile/profile.routes"));
+app.use("/api/revisions", require("./modules/revisions/revision.routes"));
+app.use("/api/friends", require("./modules/friends/friendship.routes"));
+app.use("/api/settings", require("./modules/settings/settings.routes"));
+app.use("/api/sheets", require("./modules/sheets/sheet.routes"));
 
 // 404 handler
 app.use((req, res) => {

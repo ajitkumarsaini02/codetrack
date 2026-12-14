@@ -1,0 +1,76 @@
+
+.dsa-total-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 12px;
+  flex-shrink: 0;
+}
+
+.dsa-total-badge .badge-highlight {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.dsa-total-badge .badge-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.progress-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.progress-current {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-max {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.progress-pill-badge {
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  padding: 1px 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  min-width: 40px;
+  text-align: center;
+}

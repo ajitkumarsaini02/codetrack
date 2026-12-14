@@ -1,0 +1,76 @@
+
+.platform-chip.streak {
+  color: var(--warning);
+  background: var(--warning-subtle);
+  border-color: var(--warning-border);
+}
+
+/* ==========================================================================
+   10. DSA SHEETS: REFINED LEARNING PLATFORM
+   ========================================================================== */
+
+/* Roadmap Switcher Grid */
+.sheets-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sheet-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.sheet-card:hover {
+  border-color: var(--border-focus);
+  transform: translateY(-1px);
+}
+
+/* Selected Roadmap: Refined accent border, NO oversized glowing shadow */
+.sheet-card.active {
+  border-color: var(--accent);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+}
+
+.sheet-card.active.leetcode {
+  border-color: var(--plat-leetcode);
+  box-shadow: 0 0 0 1px var(--plat-leetcode), var(--shadow-sm);
+}
+
+.sheet-card.active.codeforces {
+  border-color: var(--plat-codeforces);
+  box-shadow: 0 0 0 1px var(--plat-codeforces), var(--shadow-sm);
+}
+
+.sheet-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-platform-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+}
+
+.sheet-platform-pill.leetcode {
+  color: var(--plat-leetcode);
+  background: var(--plat-leetcode-subtle);
+  border: 1px solid var(--plat-leetcode-border);
+}

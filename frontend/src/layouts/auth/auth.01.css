@@ -1,0 +1,79 @@
+/* ==========================================================================
+   CodeTrack Auth Layout — Exact Reference Composition + Full Dark/Light Theme
+   ========================================================================== */
+
+.auth-page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(116, 0, 184, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 65% 75%, rgba(72, 191, 227, 0.16) 0%, transparent 45%),
+    linear-gradient(145deg, #090914 0%, #101125 55%, #0C1526 100%);
+  color: var(--text-primary);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="light"] .auth-page-shell {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(105, 48, 195, 0.11) 0%, transparent 44%),
+    radial-gradient(circle at 68% 78%, rgba(72, 191, 227, 0.14) 0%, transparent 46%),
+    linear-gradient(145deg, #F4F7FC 0%, #EBF1FA 55%, #E6EFFA 100%);
+}
+
+/* Decorative subtle wave curve */
+.auth-page-shell::before {
+  content: "";
+  position: fixed;
+  top: -120px;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(105, 48, 195, 0.16) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] .auth-page-shell::before {
+  background: radial-gradient(circle, rgba(78, 168, 222, 0.16) 0%, transparent 65%);
+}
+
+/* --------------------------------------------------------------------------
+   Top Navigation Bar
+   -------------------------------------------------------------------------- */
+.auth-topbar {
+  position: relative;
+  z-index: 10;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.15rem 2rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.auth-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.auth-topbar-brand-accent {
+  color: var(--accent);
+}
+
+.auth-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}

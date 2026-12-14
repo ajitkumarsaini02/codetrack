@@ -1,0 +1,76 @@
+
+.codeforces-rating-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--plat-codeforces);
+  background: var(--plat-codeforces-subtle);
+  border: 1px solid var(--plat-codeforces-border);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.sheet-status-pill {
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sheet-status-pill.solved {
+  color: var(--success);
+  background: var(--success-subtle);
+  border-color: var(--success-border);
+}
+
+.sheet-status-pill.todo {
+  color: var(--text-muted);
+  background: var(--bg-surface-elevated);
+  border-color: var(--border);
+}
+
+.sheet-status-pill.todo:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   11. PROBLEMS TABLE (Developer Data Table)
+   ========================================================================== */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-xs);
+}
+
+.problem-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.problem-table th {
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.problem-table td {
+  padding: 11px 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-muted);
+  vertical-align: middle;
+}

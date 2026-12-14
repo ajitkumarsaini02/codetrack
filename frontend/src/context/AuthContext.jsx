@@ -1,58 +1,41 @@
 import { createContext, useState, useEffect, useCallback } from "react";
 import { authApi } from "../services/api";
+import { getStoredToken, getStoredUser, saveAuthSession, saveUserSnapshot, clearAuthSession } from "./authStorage";
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(() =>
-    localStorage.getItem("codetrack_token"),
-  );
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("codetrack_user");
-    try {
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [token, setToken] = useState(getStoredToken);
+  const [user, setUser] = useState(getStoredUser);
   const [loading, setLoading] = useState(true);
 
   const logout = useCallback(() => {
     setToken(null);
     setUser(null);
-    localStorage.removeItem("codetrack_token");
-    localStorage.removeItem("codetrack_user");
+    clearAuthSession();
   }, []);
 
-  // Verify token validity and refresh user on initial mount
   useEffect(() => {
     let isMounted = true;
-
     const initAuth = async () => {
-      const storedToken = localStorage.getItem("codetrack_token");
-      if (!storedToken) {
+      if (!getStoredToken()) {
         if (isMounted) setLoading(false);
         return;
       }
-
       try {
         const response = await authApi.getMe();
         if (isMounted && response.success && response.data) {
           setUser(response.data);
-          localStorage.setItem("codetrack_user", JSON.stringify(response.data));
+          saveUserSnapshot(response.data);
         }
       } catch (err) {
         console.warn("Auth token verification failed:", err.message);
-        if (isMounted) {
-          logout();
-        }
+        if (isMounted) logout();
       } finally {
         if (isMounted) setLoading(false);
       }
     };
-
     initAuth();
-
     return () => {
       isMounted = false;
     };
@@ -64,8 +47,7 @@ export const AuthProvider = ({ children }) => {
       const { user: userData, token: authToken } = response.data;
       setToken(authToken);
       setUser(userData);
-      localStorage.setItem("codetrack_token", authToken);
-      localStorage.setItem("codetrack_user", JSON.stringify(userData));
+      saveAuthSession(authToken, userData);
       return userData;
     }
     throw new Error(response.message || "Login failed");
@@ -77,8 +59,7 @@ export const AuthProvider = ({ children }) => {
       const { user: newUser, token: authToken } = response.data;
       setToken(authToken);
       setUser(newUser);
-      localStorage.setItem("codetrack_token", authToken);
-      localStorage.setItem("codetrack_user", JSON.stringify(newUser));
+      saveAuthSession(authToken, newUser);
       return newUser;
     }
     throw new Error(response.message || "Registration failed");
@@ -88,7 +69,7 @@ export const AuthProvider = ({ children }) => {
     setUser((prev) => {
       if (!prev) return prev;
       const merged = { ...prev, ...updates };
-      localStorage.setItem("codetrack_user", JSON.stringify(merged));
+      saveUserSnapshot(merged);
       return merged;
     });
   }, []);

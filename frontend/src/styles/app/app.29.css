@@ -1,0 +1,77 @@
+
+.sheet-problem-row:last-child {
+  border-bottom: none;
+}
+
+.sheet-problem-row:hover {
+  background-color: var(--bg-surface-elevated);
+}
+
+.sheet-problem-row.solved-row {
+  background-color: var(--success-subtle);
+}
+
+.sheet-check-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.sheet-check-btn:hover {
+  color: var(--accent);
+}
+
+.sheet-check-btn.checked {
+  background: var(--success);
+  color: #FFFFFF;
+  border-radius: var(--radius-xs);
+}
+
+.sheet-problem-title-cell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sheet-problem-id {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.sheet-problem-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.sheet-problem-link:hover {
+  color: var(--accent);
+}
+
+.sheet-problem-link .ext-icon {
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.sheet-problem-link:hover .ext-icon {
+  color: var(--accent);
+}
+
+.sheet-problem-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

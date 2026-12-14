@@ -1,0 +1,75 @@
+.table-delete-btn:hover {
+  color: var(--error);
+  background: var(--error-subtle);
+}
+
+/* ==========================================================================
+   12. LEADERBOARD
+   ========================================================================== */
+
+.leaderboard-table .rank-cell {
+  text-align: center;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+}
+
+.rank-badge.gold {
+  color: var(--warning);
+  background: var(--warning-subtle);
+  border: 1px solid var(--warning-border);
+}
+
+.rank-badge.silver {
+  color: var(--text-secondary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+.rank-badge.bronze {
+  color: var(--terracotta);
+  background: var(--terracotta-subtle);
+  border: 1px solid var(--terracotta-border);
+}
+
+.rank-number {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.developer-name-cell {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.solved-cell strong {
+  color: var(--accent);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-cell {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 44px 20px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

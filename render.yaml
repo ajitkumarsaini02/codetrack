@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: codetrack-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: never
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: CODING_PROFILE_SERVICE_URL
+        value: https://coding-profile-service-v2-0.onrender.com

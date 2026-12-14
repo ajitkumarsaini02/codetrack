@@ -1,0 +1,35 @@
+
+/* ==========================================================================
+   19. LIGHT THEME OVERRIDES (Production Light SaaS Design)
+   ========================================================================== */
+
+[data-theme="light"] .app-layout {
+  background-color: var(--bg-primary);
+}
+
+[data-theme="light"] .top-navbar {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .sidebar {
+  background: var(--bg-sidebar);
+  border-right-color: var(--border);
+}
+
+[data-theme="light"] .sidebar-user {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .phase-body {
+  background: var(--bg-surface-elevated);
+}
+
+[data-theme="light"] .status-select option,
+[data-theme="light"] .sheet-filter-select option,
+[data-theme="light"] .form-group select option,
+[data-theme="light"] .settings-form select option {
+  background: #FFFFFF;
+  color: var(--text-primary);
+}

@@ -1,0 +1,78 @@
+
+.sidebar-user-email {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.sidebar-logout-btn:hover {
+  color: var(--error);
+  background: var(--error-subtle);
+}
+
+.sidebar--collapsed .sidebar-user {
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.sidebar--collapsed .sidebar-logout-btn {
+  display: none;
+}
+
+/* Guest Actions in Sidebar */
+.sidebar-guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-guest-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.sidebar-guest-btn.primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.sidebar-guest-btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.sidebar-guest-btn.secondary {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.sidebar-guest-btn.secondary:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}

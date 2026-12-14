@@ -22,44 +22,22 @@ const Register = lazy(() => import("./pages/Register"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const PageLoader = ({ text = "Loading..." }) => (
-  <div
-    className="loading-state"
-    style={{
-      minHeight: "60vh",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      color: "var(--text-secondary)",
-    }}
-  >
+  <div className="loading-state" style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-secondary)" }}>
     <p>{text}</p>
   </div>
 );
 
-// Root Route: Show Landing for guests; redirect to Dashboard for authenticated users
 const RootRoute = () => {
   const { isAuthenticated, loading } = useAuth();
-
-  if (loading) {
-    return <PageLoader text="Loading CodeTrack..." />;
-  }
-
+  if (loading) return <PageLoader text="Loading CodeTrack..." />;
   return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Landing />;
 };
 
-// Protected Dashboard Route: Redirect to /login if unauthenticated
 const ProtectedDashboard = () => {
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
-
-  if (loading) {
-    return <PageLoader text="Loading your dashboard..." />;
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
+  if (loading) return <PageLoader text="Loading your dashboard..." />;
+  if (!isAuthenticated) return <Navigate to="/login" state={{ from: location }} replace />;
   return <Dashboard />;
 };
 

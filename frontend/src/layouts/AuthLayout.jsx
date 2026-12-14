@@ -1,21 +1,28 @@
 import { Outlet, Link } from "react-router-dom";
 import Logo from "../components/Logo";
+import { useTheme } from "../hooks/useTheme";
+import AuthTopbar from "./auth/AuthTopbar";
+import AuthShowcase from "./auth/AuthShowcase";
+import "./AuthLayout.css";
 
 const AuthLayout = () => {
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <div className="auth-layout">
-      <Link to="/landing" className="auth-brand" title="Back to Landing Page">
-        <Logo size={34} />
-        <span>CodeTrack</span>
-      </Link>
-
-      <main className="auth-content">
-        <Outlet />
-      </main>
-
-      <p className="auth-footer">
-        Track progress. Build consistency. Become better.
-      </p>
+    <div className="auth-page-shell">
+      <AuthTopbar theme={theme} toggleTheme={toggleTheme} />
+      <div className="auth-main-grid">
+        <AuthShowcase />
+        <main className="auth-right-column">
+          <div className="auth-card-split">
+            <Link to="/landing" className="auth-card-brand" title="Back to Landing Page">
+              <Logo size={32} />
+              <span>CodeTrack</span>
+            </Link>
+            <Outlet />
+          </div>
+        </main>
+      </div>
     </div>
   );
 };

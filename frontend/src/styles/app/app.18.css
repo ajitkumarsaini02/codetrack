@@ -1,0 +1,78 @@
+
+.platform-card-rich:hover {
+  border-color: var(--border-focus);
+  transform: translateY(-1px);
+}
+
+.platform-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.platform-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.platform-logo-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.platform-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.platform-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+}
+
+.sync-badge.success {
+  background: var(--success-subtle);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.sync-badge.error {
+  background: var(--error-subtle);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+.platform-handle {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin: 1px 0 0;
+}
+
+.platform-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

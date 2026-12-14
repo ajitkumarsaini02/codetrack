@@ -1,112 +1,25 @@
-/**
- * GitHub Provider
- * Fetches real-time statistics from the GitHub REST API:
- * - Public Repositories (mapped to total projects)
- * - Total Stars earned across all repositories
- * - Followers & Following count
- * - Forks & Gists count
- * - Bio and Profile details
- */
+const { handleGitHubError, fetchGitHubRepoTotals } = require("./github.helpers");
 
 const fetchGitHubStats = async (username) => {
-  if (!username) {
-    throw new Error("GitHub username is required");
-  }
+  if (!username) throw new Error("GitHub username is required");
 
   const cleanUser = username.trim();
   const headers = {
     Accept: "application/vnd.github.v3+json",
     "User-Agent": "CodeTrack/2.0",
   };
-
   const githubToken = process.env.GITHUB_TOKEN?.trim();
-  if (githubToken) {
-    headers.Authorization = `Bearer ${githubToken}`;
-  }
+  if (githubToken) headers.Authorization = `Bearer ${githubToken}`;
 
   const userResponse = await fetch(
     `https://api.github.com/users/${encodeURIComponent(cleanUser)}`,
-    {
-      headers,
-      signal: AbortSignal.timeout(10000),
-    },
+    { headers, signal: AbortSignal.timeout(10000) },
   );
 
-  if (!userResponse.ok) {
-    if (userResponse.status === 404) {
-      throw new Error(`GitHub user "${cleanUser}" not found`);
-    }
-
-    if (userResponse.status === 403) {
-      const remaining = userResponse.headers.get("x-ratelimit-remaining");
-      const reset = userResponse.headers.get("x-ratelimit-reset");
-      let resetMsg = "";
-      if (reset) {
-        const resetTime = new Date(Number(reset) * 1000).toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-        resetMsg = ` (resets around ${resetTime})`;
-      }
-
-      let errorDetail = "";
-      try {
-        const errJson = await userResponse.json();
-        if (errJson?.message) {
-          errorDetail = errJson.message;
-        }
-      } catch {
-        // ignore parse error
-      }
-
-      if (remaining === "0" || errorDetail.toLowerCase().includes("rate limit")) {
-        throw new Error(
-          `GitHub API rate limit reached${resetMsg}. Add a free GITHUB_TOKEN in backend/.env to increase limit to 5,000 req/hr.`,
-        );
-      }
-
-      throw new Error(
-        errorDetail
-          ? `GitHub API error (403): ${errorDetail}`
-          : `GitHub API request failed with status: 403`,
-      );
-    }
-
-    throw new Error(
-      `GitHub API request failed with status: ${userResponse.status}`,
-    );
-  }
+  if (!userResponse.ok) await handleGitHubError(userResponse, cleanUser);
 
   const user = await userResponse.json();
-
-  let totalStars = 0;
-  let totalForks = 0;
-
-  try {
-    const reposResponse = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(cleanUser)}/repos?per_page=100&type=owner`,
-      {
-        headers,
-        signal: AbortSignal.timeout(10000),
-      },
-    );
-
-    if (reposResponse.ok) {
-      const repos = await reposResponse.json();
-      if (Array.isArray(repos)) {
-        totalStars = repos.reduce(
-          (sum, repo) => sum + (repo.stargazers_count || 0),
-          0,
-        );
-        totalForks = repos.reduce(
-          (sum, repo) => sum + (repo.forks_count || 0),
-          0,
-        );
-      }
-    }
-  } catch (repoErr) {
-    console.warn("Could not calculate GitHub stars/forks:", repoErr.message);
-  }
+  const { totalStars, totalForks } = await fetchGitHubRepoTotals(cleanUser, headers);
 
   return {
     platform: "github",

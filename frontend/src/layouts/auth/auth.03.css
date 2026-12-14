@@ -1,0 +1,76 @@
+
+/* --------------------------------------------------------------------------
+   Left Showcase Area
+   -------------------------------------------------------------------------- */
+.auth-left-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.auth-left-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.auth-hero-block h1 {
+  font-size: clamp(2.15rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 0 0 0.85rem;
+}
+
+.auth-hero-highlight {
+  display: block;
+  background: linear-gradient(135deg, var(--sky-surge) 0%, var(--aquamarine) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .auth-hero-highlight {
+  background: linear-gradient(135deg, var(--royal-violet) 0%, var(--fresh-sky) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.auth-hero-subtitle {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0 0 1.4rem;
+  max-width: 380px;
+}
+
+/* 4 Vertical Feature List Items */
+.auth-vertical-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-vertical-feat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.auth-vertical-feat-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

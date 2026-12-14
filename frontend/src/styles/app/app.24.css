@@ -1,0 +1,77 @@
+
+.platform-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+}
+
+.platform-tag.leetcode {
+  color: var(--plat-leetcode);
+  background: var(--plat-leetcode-subtle);
+  border: 1px solid var(--plat-leetcode-border);
+}
+
+.platform-tag.codeforces {
+  color: var(--plat-codeforces);
+  background: var(--plat-codeforces-subtle);
+  border: 1px solid var(--plat-codeforces-border);
+}
+
+.roadmap-status-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.sheet-overview-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.45;
+}
+
+.sheet-overview-kpis {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.overview-kpi {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 80px;
+}
+
+.kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kpi-value.solved {
+  color: var(--success);
+}
+
+.kpi-value.percentage {
+  color: var(--accent);
+}

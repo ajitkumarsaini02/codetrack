@@ -1,0 +1,81 @@
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.trust-check {
+  color: var(--success);
+}
+
+/* --------------------------------------------------------------------------
+   Mockup Browser Frame Preview
+   -------------------------------------------------------------------------- */
+.landing-hero-preview-wrapper {
+  width: 100%;
+  max-width: 1140px;
+  margin-top: 3.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-preview-browser {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  text-align: left;
+}
+
+[data-theme="light"] .hero-preview-browser {
+  box-shadow: 0 16px 40px rgba(36, 53, 42, 0.08);
+}
+
+.browser-header {
+  height: 44px;
+  background-color: var(--surface-elevated);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+}
+
+.browser-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-red { background-color: #E58A7A; }
+.dot-yellow { background-color: #E3B56C; }
+.dot-green { background-color: #8BBF91; }
+
+.browser-address {
+  background-color: var(--sidebar);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 1.4rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.browser-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background-color: var(--accent-subtle);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--accent-border);
+}

@@ -1,0 +1,77 @@
+
+.sheet-card.active .sheet-progress-pill {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.sheet-card.active.leetcode .sheet-progress-pill {
+  background: var(--plat-leetcode-subtle);
+  border-color: var(--plat-leetcode-border);
+  color: var(--plat-leetcode);
+}
+
+.sheet-card-mini-track {
+  width: 100%;
+  height: 3px;
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.sheet-card-mini-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  transition: width 300ms ease;
+}
+
+.sheet-card.leetcode .sheet-card-mini-fill {
+  background: var(--plat-leetcode);
+}
+
+.sheet-card.codeforces .sheet-card-mini-fill {
+  background: var(--plat-codeforces);
+}
+
+/* Unified Roadmap Detail & Control Panel */
+.sheet-overview-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sheet-overview-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet-overview-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.sheet-overview-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sheet-overview-title-row h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}

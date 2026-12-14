@@ -1,0 +1,92 @@
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Light Mode Surfaces & Typography */
+  --background: #F4F7FC;
+  --sidebar: #FAFBFD;
+  --navbar: #FFFFFF;
+  --card: #FFFFFF;
+  --surface-elevated: #EBF1FA;
+  --border: #D6E0F0;
+
+  --text-primary: #131629;
+  --text-secondary: #4B5578;
+  --text-muted: #6E7899;
+  --text-inverse: #FFFFFF;
+
+  --primary: #6930C3;
+  --primary-hover: #7400B8;
+  --accent: #5E60CE;
+  --accent-subtle: rgba(94, 96, 206, 0.11);
+
+  --terracotta: #7400B8;
+  --terracotta-hover: #5E60CE;
+  --terracotta-subtle: rgba(116, 0, 184, 0.1);
+  --terracotta-border: rgba(116, 0, 184, 0.25);
+  --cream: #E6ECF8;
+
+  --success: #0D9488;
+  --success-subtle: rgba(13, 148, 136, 0.11);
+  --success-border: rgba(13, 148, 136, 0.25);
+
+  --warning: #B45309;
+  --warning-subtle: rgba(180, 83, 9, 0.11);
+  --warning-border: rgba(180, 83, 9, 0.25);
+
+  --error: #DC2626;
+  --error-subtle: rgba(220, 38, 38, 0.11);
+  --error-border: rgba(220, 38, 38, 0.25);
+
+  --info: #5390D9;
+  --info-subtle: rgba(83, 144, 217, 0.12);
+  --info-border: rgba(83, 144, 217, 0.28);
+
+  --focus-ring: #6930C3;
+
+  /* Semantic Aliases for App Styles */
+  --bg-primary: var(--background);
+  --bg-sidebar: var(--sidebar);
+  --bg-navbar: var(--navbar);
+  --bg-card: var(--card);
+  --bg-surface: var(--card);
+  --bg-surface-elevated: var(--surface-elevated);
+  --bg-surface-hover: #E2EAF7;
+  --bg-input: #FFFFFF;
+
+  --border-muted: #DCE5F4;
+  --border-subtle: #E6ECF7;
+  --border-focus: var(--primary);
+
+  --accent-hover: #4EA8DE;
+  --accent-border: rgba(94, 96, 206, 0.28);
+  --accent-glow: rgba(94, 96, 206, 0.15);
+
+  /* Platform Identity Colors (Light-tuned) */
+  --plat-leetcode: #D97706;
+  --plat-leetcode-subtle: rgba(217, 119, 6, 0.12);
+  --plat-leetcode-border: rgba(217, 119, 6, 0.28);
+
+  --plat-codeforces: #2563EB;
+  --plat-codeforces-subtle: rgba(37, 99, 235, 0.12);
+  --plat-codeforces-border: rgba(37, 99, 235, 0.28);
+
+  --plat-codechef: #7C3AED;
+  --plat-codechef-subtle: rgba(124, 58, 237, 0.12);
+  --plat-codechef-border: rgba(124, 58, 237, 0.28);
+
+  --plat-gfg: #15803D;
+  --plat-gfg-subtle: rgba(21, 128, 61, 0.12);
+  --plat-gfg-border: rgba(21, 128, 61, 0.28);
+
+  --plat-github: #6B7280;
+  --plat-github-subtle: rgba(107, 114, 128, 0.12);
+  --plat-github-border: rgba(107, 114, 128, 0.28);
+
+  /* Shadows (Light) */
+  --shadow-xs: 0 1px 2px rgba(19, 22, 41, 0.04);
+  --shadow-sm: 0 1px 3px rgba(19, 22, 41, 0.06), 0 1px 2px rgba(19, 22, 41, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(19, 22, 41, 0.07), 0 2px 4px -2px rgba(19, 22, 41, 0.04);
+  --shadow-lg: 0 12px 24px -4px rgba(19, 22, 41, 0.09), 0 4px 8px -2px rgba(19, 22, 41, 0.04);
+  --shadow-dropdown: 0 12px 32px -4px rgba(19, 22, 41, 0.12), 0 4px 8px -2px rgba(19, 22, 41, 0.06);
+}

@@ -1,0 +1,59 @@
+:root, [data-theme="dark"] {
+  /* Semantic Aliases for App Styles */
+  --bg-primary: var(--background);
+  --bg-sidebar: var(--sidebar);
+  --bg-navbar: var(--navbar);
+  --bg-card: var(--card);
+  --bg-surface: var(--card);
+  --bg-surface-elevated: var(--surface-elevated);
+  --bg-surface-hover: #242642;
+  --bg-input: var(--sidebar);
+
+  --border-muted: #22243F;
+  --border-subtle: #262846;
+  --border-focus: var(--accent);
+
+  --accent-hover: #64DFDF;
+  --accent-border: rgba(72, 191, 227, 0.32);
+  --accent-glow: rgba(72, 191, 227, 0.18);
+
+  /* Platform Identity Colors */
+  --plat-leetcode: #F59E0B;
+  --plat-leetcode-subtle: rgba(245, 158, 11, 0.14);
+  --plat-leetcode-border: rgba(245, 158, 11, 0.28);
+
+  --plat-codeforces: #60A5FA;
+  --plat-codeforces-subtle: rgba(96, 165, 250, 0.14);
+  --plat-codeforces-border: rgba(96, 165, 250, 0.28);
+
+  --plat-codechef: #8B5CF6;
+  --plat-codechef-subtle: rgba(139, 92, 246, 0.14);
+  --plat-codechef-border: rgba(139, 92, 246, 0.28);
+
+  --plat-gfg: #22A06B;
+  --plat-gfg-subtle: rgba(34, 160, 107, 0.14);
+  --plat-gfg-border: rgba(34, 160, 107, 0.28);
+
+  --plat-github: #9CA3AF;
+  --plat-github-subtle: rgba(156, 163, 175, 0.14);
+  --plat-github-border: rgba(156, 163, 175, 0.28);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows (Dark) */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.6);
+  --shadow-dropdown: 0 12px 32px -4px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  /* Transitions */
+  --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}

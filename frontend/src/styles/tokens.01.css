@@ -1,0 +1,66 @@
+/* ==========================================================================
+   CodeTrack — Royal Violet, Indigo Bloom, Sky Surge & Aquamarine Design System
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Core Brand Palette */
+  --royal-violet: #7400b8ff;
+  --indigo-bloom: #6930c3ff;
+  --slate-blue: #5e60ceff;
+  --cloudy-sky: #5390d9ff;
+  --fresh-sky: #4ea8deff;
+  --sky-surge: #48bfe3ff;
+  --sky-blue-light: #56cfe1ff;
+  --pearl-aqua: #64dfdfff;
+  --turquoise: #72efddff;
+  --aquamarine: #80ffdbff;
+
+  /* Dark Mode Surfaces & Typography */
+  --background: #0B0B14;
+  --sidebar: #10101D;
+  --navbar: #10101D;
+  --card: #151627;
+  --surface-elevated: #1D1F36;
+  --border: #2C2E4F;
+
+  --text-primary: #F3F5FC;
+  --text-secondary: #A9B2CE;
+  --text-muted: #7A84A3;
+  --text-inverse: #0B0B14;
+
+  --primary: #6930C3;
+  --primary-hover: #7400B8;
+  --accent: #48BFE3;
+  --accent-subtle: rgba(72, 191, 227, 0.14);
+
+  --terracotta: #72EFDD;
+  --terracotta-hover: #80FFDB;
+  --terracotta-subtle: rgba(114, 239, 221, 0.14);
+  --terracotta-border: rgba(114, 239, 221, 0.3);
+  --cream: #E6ECF8;
+
+  --success: #72EFDD;
+  --success-subtle: rgba(114, 239, 221, 0.13);
+  --success-border: rgba(114, 239, 221, 0.3);
+
+  --warning: #F59E0B;
+  --warning-subtle: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.3);
+
+  --error: #F87171;
+  --error-subtle: rgba(248, 113, 113, 0.14);
+  --error-border: rgba(248, 113, 113, 0.3);
+
+  --info: #4EA8DE;
+  --info-subtle: rgba(78, 168, 222, 0.14);
+  --info-border: rgba(78, 168, 222, 0.3);
+
+  --focus-ring: #56CFE1;
+}

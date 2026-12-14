@@ -1,0 +1,68 @@
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .platforms-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mock-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .landing-footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-nav-links {
+    display: none;
+  }
+
+  .landing-mobile-toggle {
+    display: block;
+  }
+
+  .landing-mobile-menu {
+    display: flex;
+  }
+
+  .landing-hero {
+    padding: 3.5rem 1rem 2.5rem;
+  }
+
+  .mock-panels-split {
+    grid-template-columns: 1fr;
+  }
+
+  .sheets-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-container {
+    grid-template-columns: 1fr;
+  }
+
+  .features-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platforms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

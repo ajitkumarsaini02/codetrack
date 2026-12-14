@@ -1,4 +1,4 @@
-const { fetchSingleStats } = require("../services/codingProfileService");
+const { fetchSingleStats } = require("./codingProfile.client");
 
 const fetchGFGStats = async (username) => {
   if (!username) {
